@@ -1,6 +1,6 @@
 # Integrations
 
-Canonical source: [docs/integrations.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/integrations.md). The examples pin the **v1.4.0** release tag of [ZodiacDog/Code-Cleaner](https://github.com/ZodiacDog/Code-Cleaner). Use a newer tag when one is released.
+Canonical source: [docs/integrations.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/integrations.md). The examples pin the **v1.4.0** release tag of [ZodiacDog/Code-Cleaner](https://github.com/ZodiacDog/Code-Cleaner). Use a newer tag when one is released. Current `main` is ahead of that tag (TypeScript, suppressions, project config, Java taint, and one-level Python inter-procedural taint); those ship in the next release. See the [[Changelog]].
 
 ## Plain CI step (any CI system)
 

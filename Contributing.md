@@ -13,19 +13,19 @@ New contributors are welcome. Bug reports, false-positive or false-negative repo
 
 Other labels you will see: `enhancement`, `bug`, `documentation`, `taint-tracking`, `configuration`, `new-language`, `packaging`, `accessibility`.
 
-Open roadmap items (none of these are in the v1.4.0 release):
+## Roadmap
 
-- [Issue #1](https://github.com/ZodiacDog/Code-Cleaner/issues/1) — taint tracking across function calls (Python). A first step, one-level intra-file tracking, is on `main` and unreleased; see [[Taint Tracking]].
-- [Issue #2](https://github.com/ZodiacDog/Code-Cleaner/issues/2) — inline suppression comments
-- [Issue #3](https://github.com/ZodiacDog/Code-Cleaner/issues/3) — read default options from `[tool.code-cleaner]` in `pyproject.toml`
-- [Issue #4](https://github.com/ZodiacDog/Code-Cleaner/issues/4) — TypeScript (`.ts` / `.tsx`) support
-- [Issue #6](https://github.com/ZodiacDog/Code-Cleaner/issues/6) — taint tracking for Java
-- A PyPI release, so `pip install` works without the GitHub URL
+Ideas and known gaps; none of these exist yet. Help is welcome on both.
+
+- **Deeper taint tracking**: call chains of two or more levels, and calls across files. (Python already follows one level within a file on `main`; that ships in the next release. v1.4.0 stays inside one function.)
+- **A PyPI release**, so `pip install` works without the GitHub URL.
+
+Issues [#1](https://github.com/ZodiacDog/Code-Cleaner/issues/1)–[#6](https://github.com/ZodiacDog/Code-Cleaner/issues/6) are closed. Their work is **on `main` and ships in the next release**: one-level intra-file Python taint (#1, #8), inline suppressions (#2, #14), `[tool.code-cleaner]` project config (#3, #15), TypeScript (#4, #16), the dead Python 3.9 pins (#5, #7), and Java taint tracking (#6, #18). See the [[Changelog]].
 
 ## Reporting
 
 - **Bugs:** open an issue with the bug template. **False positives and missed findings:** use the "False positive or missed finding" form. Include the smallest input that shows the problem, the command you ran, and `code-cleaner version` output.
-- **Security vulnerabilities in Code Cleaner itself:** do not open a public issue. Email **ml.innovations.research.lab@gmail.com** with the subject `Code Cleaner security`, as described in [SECURITY.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/SECURITY.md).
+- **Security vulnerabilities in Code Cleaner itself:** do not open a public issue. Email **ml.innovations.research.lab@gmail.com** with the subject `Code Cleaner security`, as described in [SECURITY.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/SECURITY.md). The supported line is **1.4.x**.
 - **Ideas:** open an issue with the feature template before writing a large change.
 
 ## Development setup and tests

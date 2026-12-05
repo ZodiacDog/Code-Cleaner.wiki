@@ -8,13 +8,17 @@ Not yet. Installing from GitHub is the supported way. A PyPI release is on the [
 pip install "git+https://github.com/ZodiacDog/Code-Cleaner@v1.4.0"
 ```
 
+To install current `main` (the next release) instead, omit the `@v1.4.0` tag.
+
 ## What is the latest version?
 
-**[v1.4.0](https://github.com/ZodiacDog/Code-Cleaner/releases/tag/v1.4.0)** (December 4, 2026). Python 3.10 or newer is required. See [[Changelog]].
+The latest **release** is **[v1.4.0](https://github.com/ZodiacDog/Code-Cleaner/releases/tag/v1.4.0)** (December 4, 2026). Python 3.10 or newer is required. The supported line is **1.4.x** ([SECURITY.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/SECURITY.md)).
+
+Current **`main` is ahead of that tag**. TypeScript, inline suppressions, `[tool.code-cleaner]` project config, Java taint tracking, and one-level Python inter-procedural taint are on `main` and **ship in the next release**. See [[Changelog]].
 
 ## Which languages are supported?
 
-Eleven: Python, JavaScript, Java, C#, C++, SQL, Go, Ruby, Rust, HTML and SCRAWL. TypeScript is not supported yet ([issue #4](https://github.com/ZodiacDog/Code-Cleaner/issues/4)). See [[Languages]].
+On `main`, **twelve**: Python, JavaScript, TypeScript, Java, C#, C++, SQL, Go, Ruby, Rust, HTML and SCRAWL. The v1.4.0 release covers eleven; **TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`) is on `main` and ships in the next release**. See [[Languages]].
 
 ## Does it need the internet or an account?
 
@@ -30,15 +34,19 @@ code-cleaner analyze src/ --fail-on high --min-score 80
 
 ## How do I turn off a noisy rule?
 
-`--disable-rule ID` (repeatable). Ids are listed in [[Rules]] and [docs/rules.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/rules.md). Inline comments such as `# code-cleaner: ignore[rule-id]` are not in v1.4.0 ([issue #2](https://github.com/ZodiacDog/Code-Cleaner/issues/2)). Project-wide defaults from `pyproject.toml` are not in v1.4.0 either ([issue #3](https://github.com/ZodiacDog/Code-Cleaner/issues/3)).
+`--disable-rule ID` (repeatable) turns a rule off everywhere. Ids are listed in [[Rules]] and [docs/rules.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/rules.md).
+
+On **`main`** (ships in the next release; not in v1.4.0) you can also suppress one line with `# code-cleaner: ignore[rule-id]` (or `ignore[a, b]`, `ignore[taint-*]`, or a bare `ignore`), and you can put project defaults in `[tool.code-cleaner]` in `pyproject.toml`. `--no-inline-suppressions` and `--no-config` turn those off. Details: [[Getting Started]] and [[Rules]].
 
 ## Why did it flag an import as hallucinated?
 
-`ai-hallucinated-import` decides from installed packages and the project's dependency files. Run it in the project's environment, or pass `--project-root` / `known_modules`, to avoid false reports.
+`ai-hallucinated-import` decides from installed packages and the project's dependency files. Run it in the project's environment, or pass `--project-root` / `--known-module` (`known_modules`), to avoid false reports. On `main`, JavaScript and TypeScript also treat tsconfig/jsconfig `paths` aliases and `baseUrl` folders as project modules.
 
-## Does taint tracking follow data into helper functions?
+## Does taint tracking follow data into helper functions? What about Java?
 
-In **v1.4.0**, Python taint tracking stays inside one function. On current **`main`** (unreleased), it follows calls one level deep within the same file. Deeper chains, cross-file calls, and the other languages stay intra-procedural. There is no taint tracking for Java, HTML or SQL. See [[Taint Tracking]].
+In **v1.4.0**, Python taint tracking stays inside one function, and there is no Java taint tracking.
+
+On current **`main`** (ships in the next release), Python taint tracking follows calls one level deep within the same file, and Java has taint tracking (servlet / Spring / JAX-RS sources to JDBC, `Runtime.exec`, and related sinks). Deeper chains and cross-file calls stay out of reach, and the other languages remain intra-procedural. There is still no taint tracking for HTML or SQL. See [[Taint Tracking]].
 
 ## What is SCRAWL, and can Code Cleaner compile it?
 

@@ -1,10 +1,10 @@
 # Code Cleaner
 
-**Catch the bugs AI-written code leaves behind, in 11 languages, with one command.**
+**Catch the bugs AI-written code leaves behind, in 12 languages, with one command.**
 
-Code Cleaner is a static analyzer from [ML Innovations Research Lab](https://github.com/ZodiacDog/Code-Cleaner/blob/main/AUTHORS.md). It finds problems that show up in rushed or AI-generated code — hallucinated imports, hardcoded secrets, `eval()` on user input, shell commands built from strings, bare `except:` blocks, leftover debug prints — in **Python, JavaScript, Java, C#, C++, SQL, Go, Ruby, Rust, HTML and SCRAWL**. Every file gets a quality score and a security grade. It can write [SARIF 2.1.0](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/integrations.md) for GitHub code scanning and fail a CI build before bad code ships.
+Code Cleaner is a static analyzer from [ML Innovations Research Lab](https://github.com/ZodiacDog/Code-Cleaner/blob/main/AUTHORS.md). It finds problems that show up in rushed or AI-generated code — hallucinated imports, hardcoded secrets, `eval()` on user input, shell commands built from strings, bare `except:` blocks, leftover debug prints — in **Python, JavaScript, TypeScript, Java, C#, C++, SQL, Go, Ruby, Rust, HTML and SCRAWL**. Every file gets a quality score and a security grade. It can write [SARIF 2.1.0](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/integrations.md) for GitHub code scanning and fail a CI build before bad code ships.
 
-The core is pure Python standard library: no third-party dependencies, no account, no server, and it works offline. The latest release is **[v1.4.0](https://github.com/ZodiacDog/Code-Cleaner/releases/tag/v1.4.0)** (December 4, 2026). Code Cleaner is not on PyPI yet; installing from GitHub is the supported way.
+The core is pure Python standard library: no third-party dependencies, no account, no server, and it works offline. The latest release is **[v1.4.0](https://github.com/ZodiacDog/Code-Cleaner/releases/tag/v1.4.0)** (December 4, 2026), which covers **11 languages** (TypeScript is not in that tag). TypeScript and the other Unreleased items in the [[Changelog]] are **on `main` and ship in the next release**. Code Cleaner is not on PyPI yet; installing from GitHub is the supported way.
 
 > This wiki is a short guide. The canonical, detailed docs live in the repository and are linked from every page, so the two do not drift.
 
@@ -16,7 +16,7 @@ A real, reproducible ~30-second terminal recording ([MP4](https://github.com/Zod
 
 ## Install
 
-Python 3.10 or newer.
+Python 3.10 or newer. This pins the latest release, **v1.4.0**:
 
 ```bash
 pip install "git+https://github.com/ZodiacDog/Code-Cleaner@v1.4.0"       # core, standard library only
@@ -27,6 +27,13 @@ For full parsers (tree-sitter, esprima, javalang):
 
 ```bash
 pip install "code-cleaner[all] @ git+https://github.com/ZodiacDog/Code-Cleaner@v1.4.0"
+```
+
+To use what is on `main` before the next release (TypeScript, inline suppressions, `[tool.code-cleaner]` project config, Java taint, and one-level Python inter-procedural taint), omit the tag:
+
+```bash
+pip install "git+https://github.com/ZodiacDog/Code-Cleaner"
+pip install "code-cleaner[all] @ git+https://github.com/ZodiacDog/Code-Cleaner"
 ```
 
 See [[Getting Started]] for a clone-based install, optional extras, and `code-cleaner version`.
@@ -68,7 +75,7 @@ Start with [[SCRAWL]] and [[Rosetta Stone]]. The full guide is [Using SCRAWL wit
 | [[Languages]] | [README: Supported languages](https://github.com/ZodiacDog/Code-Cleaner/blob/main/README.md#supported-languages) |
 | [[SCRAWL]] | [docs/languages/scrawl.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/languages/scrawl.md), [USING_SCRAWL.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/languages/scrawl/USING_SCRAWL.md) |
 | [[Rosetta Stone]] | [docs/languages/scrawl/ROSETTA_STONE.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/languages/scrawl/ROSETTA_STONE.md) |
-| [[Rules]] | [docs/rules.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/rules.md) (320 rule ids) |
+| [[Rules]] | [docs/rules.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/rules.md) (322 rule ids on `main`) |
 | [[Scoring]] | [docs/scoring.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/scoring.md) |
 | [[Taint Tracking]] | [docs/taint-tracking.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/taint-tracking.md) |
 | [[Fix Loop]] | [docs/fix-loop.md](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/fix-loop.md) |
