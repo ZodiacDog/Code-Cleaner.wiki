@@ -10,6 +10,10 @@ The core is pure Python standard library: no third-party dependencies, no accoun
 
 **Repository:** [github.com/ZodiacDog/Code-Cleaner](https://github.com/ZodiacDog/Code-Cleaner)
 
+![Code Cleaner flags a hardcoded API key and traces an LLM agent's HTTP tool call through helper functions into subprocess and SQL, then a clean re-scan, then compiles a SCRAWL consensus message to 72 bytes versus 471 bytes of JSON](https://raw.githubusercontent.com/ZodiacDog/Code-Cleaner/main/docs/assets/demo/demo.gif)
+
+A real, reproducible ~30-second terminal recording ([MP4](https://github.com/ZodiacDog/Code-Cleaner/blob/main/docs/assets/demo/demo.mp4); sources and VHS tape in [`examples/demo/`](https://github.com/ZodiacDog/Code-Cleaner/tree/main/examples/demo)).
+
 ## Install
 
 Python 3.10 or newer.
@@ -40,7 +44,7 @@ code-cleaner scrawl check|compile|run FILE           # SCRAWL: compile check, SY
 
 `analyze` defaults to `--fail-on none` (report only). `fix` defaults to `--min-score 90` and `--fail-on high`. Exit code 0 means the gate passed, 1 means it failed, and 2 is a usage or input error.
 
-A before-and-after demo, with recorded output, is in the [README](https://github.com/ZodiacDog/Code-Cleaner/blob/main/README.md#before-and-after) and [`examples/before_after/`](https://github.com/ZodiacDog/Code-Cleaner/tree/main/examples/before_after).
+A before-and-after walkthrough, with recorded output, is in the [README](https://github.com/ZodiacDog/Code-Cleaner/blob/main/README.md#before-and-after) and [`examples/before_after/`](https://github.com/ZodiacDog/Code-Cleaner/tree/main/examples/before_after). The terminal recording at the top of this page (and of the README) is the inter-procedural taint and SCRAWL demo from [`examples/demo/`](https://github.com/ZodiacDog/Code-Cleaner/tree/main/examples/demo).
 
 ## SCRAWL
 
